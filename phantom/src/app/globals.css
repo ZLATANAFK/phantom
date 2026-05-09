@@ -1,0 +1,43 @@
+@import "tailwindcss";
+
+@theme {
+  --color-phantom-red: #ff0000;
+  --color-phantom-dark: #050505;
+}
+
+/* Stiluri de bază */
+:root {
+  background: #050505;
+  color: white;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: #050505;
+  overflow-x: hidden;
+}
+
+/* Scanline Effect - ăsta e șmecher rău */
+body::after {
+  content: " ";
+  display: block;
+  position: fixed;
+  top: 0; left: 0; bottom: 0; right: 0;
+  background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.1) 50%), 
+              linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+  z-index: 9999;
+  background-size: 100% 3px, 3px 100%;
+  pointer-events: none;
+}
+
+/* Custom classes */
+.red-glow {
+  text-shadow: 0 0 15px rgba(255, 0, 0, 0.8);
+}
+
+.card-phantom {
+  background: rgba(15, 15, 15, 0.8);
+  border: 1px solid rgba(255, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+}
